@@ -4,7 +4,7 @@ import {Column, DataType, Model, Table} from "sequelize-typescript";
 
 import type {ChartConfig} from "../../app/memberchart/ChartRenderer";
 
-@Table({timestamps: false})
+@Table({timestamps: false, modelName: "MemberCount"})
 export default class MemberCount extends Model<InferAttributes<MemberCount>, InferCreationAttributes<MemberCount>> {
 
     @Column(DataType.STRING)
