@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {themeColor: "#67727a"};
 
 export default async function MemberChart() {
-    await SequelizeConstance.ensureSync();
+    await SequelizeConstance.initialise();
 
     return (
         <div className="container lh-lg py-sm-5 text-center">

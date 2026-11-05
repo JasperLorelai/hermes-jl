@@ -15,20 +15,21 @@ sequelize.addModels([
     MemberCount,
 ]);
 
-try {
-    sequelize.authenticate().then();
-} catch (error) {
-    console.error("Unable to connect to the database:", error);
-}
-
 export default class SequelizeConstance {
-    
-    private static hasSynced = false;
-    
-    static async ensureSync() {
-        if (this.hasSynced) return;
+
+    private static initialised = false;
+
+    static async initialise() {
+        if (this.initialised) return;
+
+        try {
+            await sequelize.authenticate();
+        } catch (error) {
+            console.error("Unable to connect to the database:", error);
+        }
+
         await sequelize.sync();
-        this.hasSynced = true;
+        this.initialised = true;
     }
 
 }

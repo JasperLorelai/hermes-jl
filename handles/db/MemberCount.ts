@@ -22,7 +22,7 @@ export default class MemberCount extends Model<InferAttributes<MemberCount>, Inf
     public static async chart() {
         const chartConfig: ChartConfig = {categories: [], chartData: {}};
         const categories = new Set<string>();
-        
+
         for (const data of (await MemberCount.findAll({order: [["date", "ASC"]]}))) {
             categories.add(data.shortDate);
             
