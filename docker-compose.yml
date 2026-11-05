@@ -1,11 +1,19 @@
 services:
   hermes-jl:
     build: .
-    network_mode: bridge
     image: hermes-jl
     working_dir: /app
-    hostname: "0.0.0.0"
+    hostname: hermes-jl
     ports: ["3000:3000"]
     env_file: [.env.local]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    networks: [hermes-network]
     command: ["node", "server.js"]
     restart: unless-stopped
+
+networks:
+  hermes-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.18.0.0/24
