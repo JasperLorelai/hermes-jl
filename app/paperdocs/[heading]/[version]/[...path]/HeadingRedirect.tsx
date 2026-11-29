@@ -10,6 +10,7 @@ export default function HeadingRedirect() {
 
     useEffect(() => {
         const redirect = () => {
+            if (!window) return;
             const href = Heading.upgrade(window.location.pathname, window.location.hash);
             if (href && href !== window.location.href) router.push(href);
         };
